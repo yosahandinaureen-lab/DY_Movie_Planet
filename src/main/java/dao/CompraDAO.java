@@ -292,5 +292,376 @@ public class CompraDAO {
             }
         }
     }
+    
+    
+    public void confirmarCompra(long idCompra, long idUsuario)
+        throws SQLException {
+
+    if (idCompra <= 0 || idUsuario <= 0) {
+        throw new SQLException("Los datos de la compra no son válidos.");
+    }
+
+    class BoletoTemporal {
+        long idFuncion;
+        long idAsiento;
+        long idReservacion;
+        BigDecimal precio;
+    }
+
+    String sqlCompra =
+            "select subtotal, descuento, total, estado "
+            + "from compra "
+            + "where id_compra = ? and id_usuario = ? "
+            + "for update";
+
+    String sqlPago =
+            "select id_pago, monto, estado "
+            + "from pago "
+            + "where id_compra = ? "
+            + "order by id_pago desc limit 1 "
+            + "for update";
+
+    String sqlCarrito =
+            "select id_carrito from carrito "
+            + "where id_usuario = ? and estado = 'ACTIVO' "
+            + "order by id_carrito desc limit 1 "
+            + "for update";
+
+    String sqlDetalles =
+            "select dc.id_funcion, dc.id_asiento, "
+            + "dc.precio_unitario, dc.cantidad, "
+            + "r.id_reservacion, f.id_funcion as funcion_valida "
+            + "from detalle_carrito dc "
+            + "left join reservacion r "
+            + "on r.id_funcion = dc.id_funcion "
+            + "and r.id_asiento = dc.id_asiento "
+            + "and r.id_usuario = ? "
+            + "and r.estado = 'ACTIVA' "
+            + "and r.fecha_vencimiento > now() "
+            + "left join funcion f "
+            + "on f.id_funcion = dc.id_funcion "
+            + "and f.estado = 'PROGRAMADA' "
+            + "and (f.fecha_funcion > curdate() "
+            + "or (f.fecha_funcion = curdate() "
+            + "and f.hora_funcion > curtime())) "
+            + "where dc.id_carrito = ? "
+            + "order by dc.id_detalle_carrito "
+            + "for update";
+
+    String sqlBoleto =
+            "insert into boleto "
+            + "(id_compra, id_funcion, id_asiento, precio, "
+            + "descuento, precio_final, estado) "
+            + "values (?, ?, ?, ?, ?, ?, 'PAGADO')";
+
+    String sqlConfirmarReservacion =
+            "update reservacion "
+            + "set estado = 'CONFIRMADA' "
+            + "where id_reservacion = ? "
+            + "and id_usuario = ? "
+            + "and estado = 'ACTIVA' "
+            + "and fecha_vencimiento > now()";
+
+    String sqlConfirmarPago =
+            "update pago "
+            + "set estado = 'APROBADO', fecha_pago = now() "
+            + "where id_pago = ? and estado = 'PENDIENTE'";
+
+    String sqlConfirmarCompra =
+            "update compra "
+            + "set estado = 'PAGADA' "
+            + "where id_compra = ? and estado = 'PENDIENTE'";
+
+    String sqlCerrarCarrito =
+            "update carrito "
+            + "set estado = 'COMPRADO' "
+            + "where id_carrito = ? and estado = 'ACTIVO'";
+
+    try (Connection conexion = Conexion.getConexion()) {
+
+        boolean autoCommitOriginal = conexion.getAutoCommit();
+        conexion.setAutoCommit(false);
+
+        try {
+
+            // 1. Comprobar la compra.
+            BigDecimal subtotal;
+            BigDecimal descuentoTotal;
+            BigDecimal total;
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sqlCompra)) {
+
+                ps.setLong(1, idCompra);
+                ps.setLong(2, idUsuario);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    if (!rs.next()) {
+                        throw new SQLException("La compra no existe.");
+                    }
+
+                    if (!"PENDIENTE".equals(rs.getString("estado"))) {
+                        throw new SQLException(
+                                "La compra ya fue procesada.");
+                    }
+
+                    subtotal = rs.getBigDecimal("subtotal");
+                    descuentoTotal = rs.getBigDecimal("descuento");
+                    total = rs.getBigDecimal("total");
+                }
+            }
+
+            // 2. Comprobar el pago pendiente.
+            long idPago;
+            BigDecimal montoPago;
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sqlPago)) {
+
+                ps.setLong(1, idCompra);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    if (!rs.next()) {
+                        throw new SQLException(
+                                "No existe un pago para esta compra.");
+                    }
+
+                    idPago = rs.getLong("id_pago");
+                    montoPago = rs.getBigDecimal("monto");
+
+                    if (!"PENDIENTE".equals(rs.getString("estado"))) {
+                        throw new SQLException(
+                                "El pago ya fue procesado.");
+                    }
+                }
+            }
+
+            if (montoPago == null || total == null
+                    || montoPago.compareTo(total) != 0) {
+                throw new SQLException(
+                        "El monto del pago no coincide con la compra.");
+            }
+
+            // 3. Buscar el carrito activo.
+            long idCarrito = 0;
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sqlCarrito)) {
+
+                ps.setLong(1, idUsuario);
+
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        idCarrito = rs.getLong("id_carrito");
+                    }
+                }
+            }
+
+            if (idCarrito == 0) {
+                throw new SQLException("No existe un carrito activo.");
+            }
+
+            // 4. Recuperar todos los detalles y sus reservaciones.
+            List<BoletoTemporal> boletos = new ArrayList<>();
+            BigDecimal subtotalCalculado = BigDecimal.ZERO;
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sqlDetalles)) {
+
+                ps.setLong(1, idUsuario);
+                ps.setLong(2, idCarrito);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    while (rs.next()) {
+
+                        long idReservacion =
+                                rs.getLong("id_reservacion");
+
+                        if (rs.wasNull()) {
+                            throw new SQLException(
+                                    "Una reservación venció o ya no está activa.");
+                        }
+
+                        long idFuncionValida =
+                                rs.getLong("funcion_valida");
+
+                        if (rs.wasNull()) {
+                            throw new SQLException(
+                                    "Una función ya no está disponible.");
+                        }
+
+                        if (rs.getInt("cantidad") != 1) {
+                            throw new SQLException(
+                                    "Cada asiento debe tener su propio detalle.");
+                        }
+
+                        BigDecimal precio =
+                                rs.getBigDecimal("precio_unitario");
+
+                        if (precio == null
+                                || precio.compareTo(BigDecimal.ZERO) < 0) {
+                            throw new SQLException(
+                                    "Se encontró un precio inválido.");
+                        }
+
+                        BoletoTemporal boleto = new BoletoTemporal();
+
+                        boleto.idFuncion =
+                                rs.getLong("id_funcion");
+
+                        boleto.idAsiento =
+                                rs.getLong("id_asiento");
+
+                        boleto.idReservacion = idReservacion;
+                        boleto.precio = precio;
+
+                        boletos.add(boleto);
+                        subtotalCalculado =
+                                subtotalCalculado.add(precio);
+                    }
+                }
+            }
+
+            if (boletos.isEmpty()) {
+                throw new SQLException(
+                        "No existen boletos para confirmar.");
+            }
+
+            subtotalCalculado =
+                    subtotalCalculado.setScale(2, RoundingMode.HALF_UP);
+
+            if (subtotal == null
+                    || subtotal.compareTo(subtotalCalculado) != 0) {
+                throw new SQLException(
+                        "El subtotal ya no coincide con el carrito.");
+            }
+
+            if (descuentoTotal == null
+                    || descuentoTotal.compareTo(BigDecimal.ZERO) < 0
+                    || descuentoTotal.compareTo(subtotalCalculado) > 0) {
+                throw new SQLException(
+                        "El descuento de la compra no es válido.");
+            }
+
+            if (total == null
+                    || subtotalCalculado.subtract(descuentoTotal)
+                    .compareTo(total) != 0) {
+                throw new SQLException(
+                        "El total de la compra no es correcto.");
+            }
+
+            // 5. Generar un boleto por cada asiento.
+            BigDecimal descuentoRestante = descuentoTotal;
+
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sqlBoleto)) {
+
+                for (int i = 0; i < boletos.size(); i++) {
+
+                    BoletoTemporal boleto = boletos.get(i);
+
+                    BigDecimal descuentoBoleto;
+
+                    if (i == boletos.size() - 1) {
+                        // El último boleto recibe el ajuste de redondeo.
+                        descuentoBoleto = descuentoRestante;
+                    } else if (subtotalCalculado.compareTo(
+                            BigDecimal.ZERO) > 0) {
+
+                        descuentoBoleto = descuentoTotal
+                                .multiply(boleto.precio)
+                                .divide(subtotalCalculado, 2,
+                                        RoundingMode.HALF_UP);
+
+                        descuentoBoleto = descuentoBoleto.min(
+                                boleto.precio).min(descuentoRestante);
+                    } else {
+                        descuentoBoleto = BigDecimal.ZERO;
+                    }
+
+                    descuentoRestante =
+                            descuentoRestante.subtract(descuentoBoleto);
+
+                    BigDecimal precioFinal =
+                            boleto.precio.subtract(descuentoBoleto);
+
+                    ps.setLong(1, idCompra);
+                    ps.setLong(2, boleto.idFuncion);
+                    ps.setLong(3, boleto.idAsiento);
+                    ps.setBigDecimal(4, boleto.precio);
+                    ps.setBigDecimal(5, descuentoBoleto);
+                    ps.setBigDecimal(6, precioFinal);
+
+                    ps.executeUpdate();
+                }
+            }
+
+            // 6. Confirmar las reservaciones.
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sqlConfirmarReservacion)) {
+
+                for (BoletoTemporal boleto : boletos) {
+
+                    ps.setLong(1, boleto.idReservacion);
+                    ps.setLong(2, idUsuario);
+
+                    if (ps.executeUpdate() != 1) {
+                        throw new SQLException(
+                                "No se pudo confirmar una reservación.");
+                    }
+                }
+            }
+
+            // 7. Aprobar el pago.
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sqlConfirmarPago)) {
+
+                ps.setLong(1, idPago);
+
+                if (ps.executeUpdate() != 1) {
+                    throw new SQLException(
+                            "No se pudo aprobar el pago.");
+                }
+            }
+
+            // 8. Marcar la compra como pagada.
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sqlConfirmarCompra)) {
+
+                ps.setLong(1, idCompra);
+
+                if (ps.executeUpdate() != 1) {
+                    throw new SQLException(
+                            "No se pudo confirmar la compra.");
+                }
+            }
+
+            // 9. Cerrar el carrito.
+            try (PreparedStatement ps =
+                    conexion.prepareStatement(sqlCerrarCarrito)) {
+
+                ps.setLong(1, idCarrito);
+
+                if (ps.executeUpdate() != 1) {
+                    throw new SQLException(
+                            "No se pudo cerrar el carrito.");
+                }
+            }
+
+            conexion.commit();
+
+        } catch (SQLException | RuntimeException e) {
+
+            conexion.rollback();
+            throw e;
+
+        } finally {
+            conexion.setAutoCommit(autoCommitOriginal);
+        }
+    }
+}
 }
 
