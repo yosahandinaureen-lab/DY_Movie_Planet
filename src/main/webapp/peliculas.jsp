@@ -5,6 +5,7 @@
 --%>
 
 
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
 <%@page import="modelo.Pelicula"%>
@@ -12,6 +13,8 @@
 <%
     List<Pelicula> peliculas =
             (List<Pelicula>) request.getAttribute("peliculas");
+
+    String contextPath = request.getContextPath();
 %>
 
 <!DOCTYPE html>
@@ -56,6 +59,11 @@
             background: #4d55cc;
             padding: 10px 18px;
             border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            background: #6973ed;
         }
 
         .encabezado {
@@ -83,11 +91,12 @@
             border-radius: 15px;
             overflow: hidden;
             box-shadow: 0 5px 20px #00000012;
-            transition: transform 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .pelicula:hover {
             transform: translateY(-5px);
+            box-shadow: 0 10px 25px #211c8425;
         }
 
         .poster {
@@ -125,13 +134,34 @@
             font-size: 13px;
             color: #666;
             margin-bottom: 12px;
-            line-height: 1.6;
+            line-height: 1.8;
         }
 
         .sinopsis {
             font-size: 14px;
             color: #555;
             line-height: 1.5;
+            min-height: 45px;
+        }
+
+        .btn-horarios {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px 15px;
+            background: #211c84;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-horarios:hover {
+            background: #4d55cc;
+            transform: translateY(-2px);
         }
 
         .vacio {
@@ -148,6 +178,20 @@
             padding: 25px;
             color: #777;
         }
+
+        @media (max-width: 600px) {
+            .encabezado h2 {
+                font-size: 25px;
+            }
+
+            header {
+                padding: 20px 5%;
+            }
+
+            .contenedor {
+                padding: 20px 5% 40px;
+            }
+        }
     </style>
 </head>
 
@@ -156,14 +200,14 @@
 <header>
     <h1>DY Movie Planet</h1>
 
-    <a href="<%= request.getContextPath() %>/inicio.jsp">
+    <a href="<%= contextPath %>/inicio.jsp">
         Regresar al inicio
     </a>
 </header>
 
 <section class="encabezado">
     <h2>Cartelera de películas</h2>
-    <p>Descubre las películas disponibles en nuestro cine.</p>
+    <p>Selecciona una película para consultar sus horarios y comprar tus boletos.</p>
 </section>
 
 <section class="contenedor">
@@ -198,7 +242,9 @@
                     <h3><%= pelicula.getTitulo() %></h3>
 
                     <div class="datos">
-                        Duración: <%= pelicula.getDuracionMin() %> min
+
+                        Duración:
+                        <%= pelicula.getDuracionMin() %> min
                         <br>
 
                         Clasificación:
@@ -211,6 +257,7 @@
                         <%= pelicula.getIdiomaOriginal() != null
                                 ? pelicula.getIdiomaOriginal()
                                 : "No especificado" %>
+
                     </div>
 
                     <p class="sinopsis">
@@ -218,6 +265,13 @@
                                 ? pelicula.getSinopsis()
                                 : "Sinopsis no disponible." %>
                     </p>
+
+                    <a class="btn-horarios"
+                       href="<%= contextPath %>/funciones?idPelicula=<%= pelicula.getIdPelicula() %>">
+
+                        Seleccionar película
+
+                    </a>
 
                 </div>
 

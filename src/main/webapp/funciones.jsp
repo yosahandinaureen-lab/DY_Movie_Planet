@@ -5,6 +5,7 @@
 --%>
 
 
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
 <%@page import="modelo.Funcion"%>
@@ -78,8 +79,7 @@
 
         .funciones {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
         }
 
@@ -89,6 +89,13 @@
             border-radius: 15px;
             padding: 25px;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            border-color: #4cc9f0;
+            box-shadow: 0 10px 25px rgba(76, 201, 240, 0.15);
         }
 
         .tarjeta h3 {
@@ -116,6 +123,25 @@
             padding: 7px 12px;
             border-radius: 20px;
             font-size: 13px;
+        }
+
+        .btn-asientos {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #4cc9f0;
+            color: #07111f;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-asientos:hover {
+            background: #80ddf8;
+            transform: translateY(-2px);
         }
 
         .mensaje {
@@ -158,7 +184,7 @@
 
     <section class="titulo">
         <h2>Horarios disponibles</h2>
-        <p>Consulta las funciones programadas para esta película.</p>
+        <p>Selecciona el horario de tu preferencia para elegir tus asientos.</p>
     </section>
 
     <% if (funciones != null && !funciones.isEmpty()) { %>
@@ -173,14 +199,12 @@
 
                     <p class="dato">
                         <strong>Fecha:</strong>
-                        <%= funcion.getFechaFuncion()
-                                .format(formatoFecha) %>
+                        <%= funcion.getFechaFuncion().format(formatoFecha) %>
                     </p>
 
                     <p class="dato">
                         <strong>Hora:</strong>
-                        <%= funcion.getHoraFuncion()
-                                .format(formatoHora) %>
+                        <%= funcion.getHoraFuncion().format(formatoHora) %>
                     </p>
 
                     <p class="dato">
@@ -195,6 +219,15 @@
                     <span class="estado">
                         <%= funcion.getEstado() %>
                     </span>
+
+                    <!-- Seleccionar horario y pasar a los asientos -->
+
+                    <a class="btn-asientos"
+                       href="<%= contextPath %>/asientos?idFuncion=<%= funcion.getIdFuncion() %>">
+
+                        Seleccionar asientos
+
+                    </a>
 
                 </article>
 
@@ -220,4 +253,5 @@
 
 </body>
 </html>
+
 
