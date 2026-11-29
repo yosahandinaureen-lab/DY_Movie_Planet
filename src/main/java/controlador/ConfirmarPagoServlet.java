@@ -22,28 +22,33 @@ public class ConfirmarPagoServlet extends HttpServlet {
                           HttpServletResponse response)
             throws ServletException, IOException {
 
+        System.out.println("========== CONFIRMAR PAGO ==========");
+        System.out.println("SERVLET EJECUTADO");
+
         HttpSession session = request.getSession(false);
 
         if (session == null) {
-            response.sendRedirect(
-                    request.getContextPath() + "/login.jsp");
+            System.out.println("ERROR: SESION NO ENCONTRADA");
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
             return;
         }
 
         Usuario usuario = (Usuario) session.getAttribute("usuario");
 
         if (usuario == null) {
-            response.sendRedirect(
-                    request.getContextPath() + "/login.jsp");
+            System.out.println("ERROR: USUARIO NO ENCONTRADO");
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
             return;
         }
 
         Object compraSesion = session.getAttribute("idCompra");
 
         if (compraSesion == null) {
+            System.out.println("ERROR: ID COMPRA NO ENCONTRADO");
+
             session.setAttribute(
                     "errorConfirmacion",
-                    "No se encontró el número de compra en la sesión."
+                    "No se encontró el número de compra."
             );
 
             response.sendRedirect(
@@ -55,51 +60,32 @@ public class ConfirmarPagoServlet extends HttpServlet {
 
             long idCompra = Long.parseLong(compraSesion.toString());
 
-            CompraDAO compraDAO = new CompraDAO();
+            System.out.println("ID COMPRA: " + idCompra);
+            System.out.println("ID USUARIO: " + usuario.getIdUsuario());
+            System.out.println("EJECUTANDO COMPRA DAO...");
 
-            compraDAO.confirmarCompra(
+            CompraDAO dao = new CompraDAO();
+
+            dao.confirmarCompra(
                     idCompra,
                     usuario.getIdUsuario()
             );
 
+            System.out.println("COMPRA CONFIRMADA");
+
             session.setAttribute("compraConfirmada", idCompra);
             session.removeAttribute("idCompra");
-            session.removeAttribute("errorConfirmacion");
 
             response.sendRedirect(
                     request.getContextPath() + "/compraConfirmada.jsp");
 
-        } catch (NumberFormatException e) {
+        } catch (SQLException | NumberFormatException e) {
+
+            e.printStackTrace();
 
             session.setAttribute(
                     "errorConfirmacion",
-                    "El número de compra no es válido."
-            );
-
-            response.sendRedirect(
-                    request.getContextPath() + "/pagoPendiente.jsp");
-
-        } catch (SQLException e) {
-
-            getServletContext().log(
-                    "ERROR AL CONFIRMAR COMPRA", e);
-
-            session.setAttribute(
-                    "errorConfirmacion",
-                    "No se pudo confirmar la compra: " + e.getMessage()
-            );
-
-            response.sendRedirect(
-                    request.getContextPath() + "/pagoPendiente.jsp");
-
-        } catch (Exception e) {
-
-            getServletContext().log(
-                    "ERROR INESPERADO AL CONFIRMAR COMPRA", e);
-
-            session.setAttribute(
-                    "errorConfirmacion",
-                    "Ocurrió un error inesperado al procesar el pago."
+                    "Error al confirmar: " + e.getMessage()
             );
 
             response.sendRedirect(
@@ -107,4 +93,5 @@ public class ConfirmarPagoServlet extends HttpServlet {
         }
     }
 }
+
 

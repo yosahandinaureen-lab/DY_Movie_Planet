@@ -5,6 +5,7 @@
 --%>
 
 
+ 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.Map"%>
@@ -62,38 +63,77 @@
         body {
             font-family: Arial, sans-serif;
             background: #f4f5fb;
-            color: #211c84;
+            color: #172033;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
+        /* ENCABEZADO */
         header {
-            background: #211c84;
+            background: #07111f;
             color: white;
-            padding: 20px 8%;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
         }
 
-        header h1 {
-            font-size: 26px;
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
         }
 
+        .logo span {
+            color: #777ff0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #9298ff;
+        }
+
+        /* CONTENIDO */
         main {
             width: 90%;
             max-width: 1100px;
             margin: 40px auto;
+            flex: 1;
         }
 
         .encabezado {
             margin-bottom: 30px;
         }
 
-        .encabezado h2 {
-            font-size: 30px;
+        .encabezado h1 {
+            color: #07111f;
+            font-size: 32px;
             margin-bottom: 10px;
         }
 
         .encabezado p {
-            color: #666;
+            color: #687386;
+            line-height: 1.6;
         }
 
+        /* DISTRIBUCIÓN */
         .contenedor {
             display: grid;
             grid-template-columns: 1fr 350px;
@@ -101,40 +141,65 @@
             align-items: start;
         }
 
+        /* PANELES */
         .panel {
             background: white;
-            padding: 25px;
+            padding: 28px;
             border-radius: 15px;
-            box-shadow: 0 5px 20px #00000012;
+            box-shadow: 0 5px 18px rgba(0,0,0,.07);
+            border: 1px solid #e8eaf2;
         }
 
-        .panel h3 {
+        .panel h2 {
+            color: #07111f;
             margin-bottom: 20px;
+            font-size: 21px;
         }
 
+        /* BOLETOS */
         .boleto {
-            padding: 17px 0;
+            padding: 18px 0;
             border-bottom: 1px solid #eee;
         }
 
-        .boleto h4 {
+        .boleto:last-of-type {
+            border-bottom: none;
+        }
+
+        .boleto h3 {
+            color: #07111f;
             margin-bottom: 10px;
+            font-size: 17px;
         }
 
         .boleto p {
-            color: #666;
+            color: #687386;
             font-size: 14px;
-            margin-top: 6px;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .boleto strong {
+            color: #333d50;
+        }
+
+        /* MÉTODOS DE PAGO */
+        .titulo-seccion {
+            color: #07111f;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 19px;
         }
 
         .metodo {
             display: block;
-            padding: 15px;
+            padding: 17px;
             margin: 12px 0;
-            border: 1px solid #ddd;
-            border-radius: 9px;
+            border: 1px solid #dce0e9;
+            border-radius: 10px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: .2s;
+            background: #fafbfe;
         }
 
         .metodo:hover {
@@ -144,88 +209,155 @@
 
         .metodo input {
             margin-right: 10px;
-            accent-color: #211c84;
+            accent-color: #4d55cc;
         }
 
+        .metodo strong {
+            color: #07111f;
+        }
+
+        .metodo p {
+            color: #687386;
+            font-size: 13px;
+            margin: 8px 0 0 25px;
+        }
+
+        /* PROMOCIONES */
         .select-promocion {
             width: 100%;
             padding: 13px;
-            border: 1px solid #ddd;
+            border: 1px solid #dce0e9;
             border-radius: 8px;
             margin-top: 10px;
             color: #333;
-            background: white;
+            background: #fafbfe;
+            font-size: 14px;
         }
 
+        .select-promocion:focus {
+            outline: none;
+            border-color: #4d55cc;
+            box-shadow: 0 0 0 3px rgba(77,85,204,.1);
+        }
+
+        /* RESUMEN */
         .total-linea {
             display: flex;
             justify-content: space-between;
-            margin: 15px 0;
-            color: #666;
+            gap: 10px;
+            margin: 17px 0;
+            color: #687386;
+            font-size: 14px;
+        }
+
+        .total-linea strong {
+            color: #333d50;
         }
 
         .total {
             border-top: 1px solid #ddd;
             padding-top: 20px;
             margin-top: 20px;
-            color: #211c84;
-            font-size: 22px;
+            color: #4d55cc;
+            font-size: 21px;
             font-weight: bold;
         }
 
+        .total strong {
+            color: #4d55cc;
+        }
+
+        /* BOTONES */
         .boton {
+            display: block;
             width: 100%;
             padding: 15px;
-            background: #211c84;
+            background: #4d55cc;
             color: white;
             border: none;
             border-radius: 8px;
             font-weight: bold;
             font-size: 15px;
             cursor: pointer;
-            margin-top: 20px;
+            margin-top: 25px;
+            transition: .3s;
         }
 
         .boton:hover {
-            background: #4d55cc;
+            background: #383fa8;
+            transform: translateY(-2px);
         }
 
         .regresar {
             display: block;
             text-align: center;
-            margin-top: 15px;
+            margin-top: 18px;
             color: #4d55cc;
             text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
         }
 
+        .regresar:hover {
+            text-decoration: underline;
+        }
+
+        /* MENSAJES */
         .error {
             background: #fde8e8;
             color: #a12626;
+            border: 1px solid #efb4b4;
             border-radius: 8px;
             padding: 15px;
             margin-bottom: 20px;
+            font-size: 14px;
         }
 
         .nota {
             font-size: 12px;
-            color: #777;
-            line-height: 1.5;
-            margin-top: 15px;
+            color: #778196;
+            line-height: 1.6;
+            margin-top: 18px;
         }
 
+        /* FOOTER */
         footer {
+            background: #07111f;
+            color: #aab2c2;
             text-align: center;
-            padding: 25px;
-            color: #777;
+            padding: 22px;
+            font-size: 13px;
+            margin-top: 40px;
         }
 
         @media(max-width: 800px) {
+            header {
+                justify-content: center;
+                padding: 20px 5%;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 13px;
+            }
+
             .contenedor {
                 grid-template-columns: 1fr;
             }
 
-            .encabezado h2 {
-                font-size: 25px;
+            .encabezado h1 {
+                font-size: 26px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            main {
+                width: 94%;
+                margin: 30px auto;
+            }
+
+            .panel {
+                padding: 20px;
             }
         }
     </style>
@@ -234,34 +366,55 @@
 <body>
 
 <header>
-    <h1>DY Movie Planet</h1>
+
+    <div class="logo">
+        DY <span>Movie Planet</span>
+    </div>
+
+    <nav>
+        <a href="<%= contexto %>/inicio.jsp">Inicio</a>
+        <a href="<%= contexto %>/peliculas">Películas</a>
+        <a href="<%= contexto %>/carrito">Carrito</a>
+        <a href="<%= contexto %>/misBoletos">Mis boletos</a>
+        <a href="<%= contexto %>/historialCompras">Historial</a>
+        <a href="<%= contexto %>/cerrarSesion">Cerrar sesión</a>
+    </nav>
+
 </header>
 
 <main>
 
     <section class="encabezado">
-        <h2>Finalizar compra</h2>
-        <p>Revisa tus boletos y selecciona tu método de pago.</p>
+
+        <h1>Finalizar compra</h1>
+
+        <p>
+            Revisa tus boletos y selecciona tu método de pago
+            para completar tu compra.
+        </p>
+
     </section>
 
     <% if (error != null) { %>
+
         <div class="error">
             <%= error %>
         </div>
+
     <% } %>
 
     <section class="contenedor">
 
         <div class="panel">
 
-            <h3>Resumen de tus boletos</h3>
+            <h2>Resumen de tus boletos</h2>
 
             <% if (detalles != null) {
                 for (DetalleCarrito d : detalles) { %>
 
                 <article class="boleto">
 
-                    <h4><%= d.getTituloPelicula() %></h4>
+                    <h3><%= d.getTituloPelicula() %></h3>
 
                     <p>
                         <strong>Asiento:</strong>
@@ -288,43 +441,54 @@
             <%  }
             } %>
 
-            <h3 style="margin-top: 30px;">Método de pago</h3>
+            <h3 class="titulo-seccion">Método de pago</h3>
 
             <form action="<%= contexto %>/pago" method="post">
 
                 <label class="metodo">
+
                     <input type="radio"
                            name="metodoPago"
                            value="EFECTIVO"
                            required>
+
                     <strong>Efectivo</strong>
+
                     <p>Pago en taquilla del cine.</p>
+
                 </label>
 
                 <label class="metodo">
+
                     <input type="radio"
                            name="metodoPago"
                            value="TARJETA"
                            required>
+
                     <strong>Tarjeta</strong>
+
                     <p>Opción de pago con tarjeta (modo de prueba).</p>
+
                 </label>
 
                 <label class="metodo">
+
                     <input type="radio"
                            name="metodoPago"
                            value="TRANSFERENCIA"
                            required>
+
                     <strong>Transferencia</strong>
+
                     <p>Opción de transferencia (modo de prueba).</p>
+
                 </label>
 
-                <h3 style="margin-top: 30px;">
+                <h3 class="titulo-seccion">
                     Promociones disponibles
                 </h3>
 
-                <select class="select-promocion"
-                        name="idPromocion">
+                <select class="select-promocion" name="idPromocion">
 
                     <option value="">
                         Sin promoción
@@ -334,13 +498,15 @@
                         for (Map<String, Object> p : promociones) { %>
 
                         <option value="<%= p.get("id") %>">
-                            <%= p.get("nombre") %>
-                            -
+
+                            <%= p.get("nombre") %> -
+
                             <% if ("PORCENTAJE".equals(p.get("tipo"))) { %>
                                 <%= p.get("valor") %>%
                             <% } else { %>
                                 <%= moneda.format((BigDecimal) p.get("valor")) %>
                             <% } %>
+
                         </option>
 
                     <%  }
@@ -362,7 +528,7 @@
 
         <aside class="panel">
 
-            <h3>Resumen de pago</h3>
+            <h2>Resumen de pago</h2>
 
             <div class="total-linea">
                 <span>Boletos:</span>
@@ -376,7 +542,7 @@
 
             <div class="total-linea total">
                 <span>Total inicial:</span>
-                <span><%= moneda.format(subtotal) %></span>
+                <strong><%= moneda.format(subtotal) %></strong>
             </div>
 
             <p class="nota">
@@ -396,7 +562,7 @@
 </main>
 
 <footer>
-    DY Movie Planet © 2026
+    © 2026 DY Movie Planet | Todos los derechos reservados.
 </footer>
 
 </body>

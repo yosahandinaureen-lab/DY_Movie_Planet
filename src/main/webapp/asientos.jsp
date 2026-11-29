@@ -5,7 +5,7 @@
 --%>
 
 
-
+ 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
 <%@page import="modelo.Asiento"%>
@@ -45,40 +45,59 @@
         body {
             font-family: Arial, sans-serif;
             background: #f4f5fb;
-            color: #211c84;
+            color: #172033;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
+        /* ENCABEZADO */
         header {
-            background: #211c84;
+            background: #07111f;
             color: white;
-            padding: 20px 8%;
+            padding: 20px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
         }
 
-        header h1 {
-            font-size: 25px;
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
         }
 
-        header a {
+        .logo span {
+            color: #777ff0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
             color: white;
             text-decoration: none;
-            background: #4d55cc;
-            padding: 10px 18px;
-            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .3s;
         }
 
-        header a:hover {
-            background: #6973ed;
+        nav a:hover {
+            color: #9298ff;
         }
 
+        /* CONTENIDO */
         main {
-            max-width: 1000px;
+            max-width: 1100px;
             width: 90%;
             margin: 40px auto;
+            flex: 1;
         }
 
         .encabezado {
@@ -86,15 +105,18 @@
             margin-bottom: 30px;
         }
 
-        .encabezado h2 {
-            font-size: 30px;
+        .encabezado h1 {
+            color: #07111f;
+            font-size: 32px;
             margin-bottom: 10px;
         }
 
         .encabezado p {
-            color: #666;
+            color: #687386;
+            line-height: 1.6;
         }
 
+        /* MENSAJES */
         .mensaje {
             padding: 15px 20px;
             margin-bottom: 25px;
@@ -115,24 +137,27 @@
             border: 1px solid #efb4b4;
         }
 
+        /* SALA */
         .contenedor-sala {
             background: white;
-            padding: 35px 20px;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px #00000012;
+            padding: 40px 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(0,0,0,.07);
+            border: 1px solid #e8eaf2;
         }
 
         .pantalla {
             width: 80%;
             max-width: 550px;
-            margin: 0 auto 55px;
+            margin: 0 auto 60px;
             padding: 15px;
             text-align: center;
             color: white;
             font-weight: bold;
-            background: #211c84;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #211c84, #4d55cc);
             border-radius: 50% 50% 10px 10px;
-            box-shadow: 0 8px 15px #211c8433;
+            box-shadow: 0 8px 15px rgba(77,85,204,.2);
         }
 
         .filas {
@@ -155,6 +180,7 @@
             color: #211c84;
         }
 
+        /* ASIENTOS */
         .asiento {
             width: 52px;
             height: 48px;
@@ -164,11 +190,12 @@
             background: #239b63;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.2s;
+            transition: .2s;
         }
 
         .asiento:hover:not(:disabled) {
             transform: scale(1.08);
+            box-shadow: 0 4px 10px rgba(35,155,99,.25);
         }
 
         .asiento.seleccionado {
@@ -181,7 +208,7 @@
         .asiento.inactivo {
             background: #888;
             cursor: not-allowed;
-            opacity: 0.75;
+            opacity: .75;
         }
 
         .asiento.preferente {
@@ -192,12 +219,13 @@
             border: 2px solid #a34bc2;
         }
 
+        /* LEYENDA */
         .leyenda {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 22px;
-            margin-top: 35px;
+            margin-top: 40px;
         }
 
         .leyenda-item {
@@ -205,7 +233,7 @@
             align-items: center;
             gap: 8px;
             font-size: 13px;
-            color: #555;
+            color: #687386;
         }
 
         .color {
@@ -226,46 +254,52 @@
             background: #888;
         }
 
+        /* RESUMEN */
         .resumen {
             margin-top: 25px;
             background: white;
-            padding: 25px;
+            padding: 28px;
             border-radius: 15px;
-            box-shadow: 0 5px 20px #00000012;
+            box-shadow: 0 5px 18px rgba(0,0,0,.07);
+            border: 1px solid #e8eaf2;
         }
 
-        .resumen h3 {
-            margin-bottom: 15px;
+        .resumen h2 {
+            color: #07111f;
+            margin-bottom: 18px;
+            font-size: 22px;
         }
 
         .resumen p {
-            color: #555;
-            margin-bottom: 10px;
+            color: #687386;
+            margin-bottom: 12px;
         }
 
         #listaSeleccionados {
-            color: #211c84;
+            color: #4d55cc;
             font-weight: bold;
             min-height: 20px;
         }
 
+        /* BOTÓN */
         .boton-continuar {
             display: block;
             width: 100%;
             padding: 14px;
             margin-top: 20px;
-            background: #211c84;
+            background: #4d55cc;
             color: white;
             border: none;
             border-radius: 8px;
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
+            transition: .3s;
         }
 
         .boton-continuar:hover:not(:disabled) {
-            background: #4d55cc;
+            background: #383fa8;
+            transform: translateY(-2px);
         }
 
         .boton-continuar:disabled {
@@ -273,19 +307,59 @@
             cursor: not-allowed;
         }
 
+        /* SIN ASIENTOS */
         .mensaje-vacio {
             text-align: center;
-            padding: 35px;
-            color: #777;
+            padding: 40px 20px;
+            color: #687386;
         }
 
+        .mensaje-vacio h2 {
+            color: #07111f;
+            margin-bottom: 12px;
+        }
+
+        .regresar {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #4d55cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .regresar:hover {
+            background: #383fa8;
+        }
+
+        /* FOOTER */
         footer {
+            background: #07111f;
+            color: #aab2c2;
             text-align: center;
-            padding: 25px;
-            color: #777;
+            padding: 22px;
+            font-size: 13px;
         }
 
-        @media (max-width: 500px) {
+        @media(max-width: 650px) {
+            header {
+                padding: 20px 5%;
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            main {
+                width: 94%;
+                margin: 30px auto;
+            }
+
             .asiento {
                 width: 40px;
                 height: 42px;
@@ -297,11 +371,11 @@
             }
 
             .contenedor-sala {
-                padding: 25px 8px;
+                padding: 30px 8px;
             }
 
-            .encabezado h2 {
-                font-size: 24px;
+            .encabezado h1 {
+                font-size: 26px;
             }
         }
     </style>
@@ -310,25 +384,37 @@
 <body>
 
 <header>
-    <h1>DY Movie Planet</h1>
 
-    <a href="<%= contextPath %>/peliculas">
-        Regresar
-    </a>
+    <div class="logo">
+        DY <span>Movie Planet</span>
+    </div>
+
+    <nav>
+        <a href="<%= contextPath %>/inicio.jsp">Inicio</a>
+        <a href="<%= contextPath %>/peliculas">Películas</a>
+        <a href="<%= contextPath %>/carrito">Carrito</a>
+        <a href="<%= contextPath %>/misBoletos">Mis boletos</a>
+        <a href="<%= contextPath %>/historialCompras">Historial</a>
+        <a href="<%= contextPath %>/cerrarSesion">Cerrar sesión</a>
+    </nav>
+
 </header>
 
 <main>
 
     <section class="encabezado">
-        <h2>Selecciona tus asientos</h2>
-        <p>Elige los lugares que deseas ocupar durante la función.</p>
+        <h1>Selecciona tus asientos</h1>
+
+        <p>
+            Elige los lugares que deseas ocupar durante la función.
+            Puedes seleccionar uno o varios asientos.
+        </p>
     </section>
 
     <% if (mensajeReserva != null) { %>
 
-        <div class="mensaje
-            <%= mensajeReserva.startsWith("¡Reservación")
-                    ? "exito" : "error" %>">
+        <div class="mensaje <%= mensajeReserva.startsWith("¡Reservación")
+                ? "exito" : "error" %>">
 
             <%= mensajeReserva %>
 
@@ -437,7 +523,7 @@
         <% } else { %>
 
             <div class="mensaje-vacio">
-                <h3>No hay asientos disponibles</h3>
+                <h2>No hay asientos disponibles</h2>
                 <p>No encontramos asientos para esta función.</p>
             </div>
 
@@ -447,7 +533,7 @@
 
     <section class="resumen">
 
-        <h3>Resumen de selección</h3>
+        <h2>Resumen de selección</h2>
 
         <p>Asientos seleccionados:</p>
 
@@ -490,10 +576,14 @@
 
     </section>
 
+    <a class="regresar" href="<%= contextPath %>/peliculas">
+        Regresar a películas
+    </a>
+
 </main>
 
 <footer>
-    DY Movie Planet © 2026
+    © 2026 DY Movie Planet | Todos los derechos reservados.
 </footer>
 
 <script>
@@ -602,5 +692,4 @@
 
 </body>
 </html>
-
 

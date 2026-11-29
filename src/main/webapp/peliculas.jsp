@@ -5,7 +5,7 @@
 --%>
 
 
-
+ 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
 <%@page import="modelo.Pelicula"%>
@@ -35,74 +35,93 @@
         body {
             font-family: Arial, sans-serif;
             background: #f4f5fb;
-            color: #211c84;
+            color: #172033;
         }
 
+        /* ENCABEZADO */
         header {
-            background: #211c84;
+            background: #07111f;
             color: white;
-            padding: 20px 8%;
+            padding: 20px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.08);
         }
 
-        header h1 {
-            font-size: 25px;
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
         }
 
-        header a {
+        .logo span {
+            color: #777ff0;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
             color: white;
             text-decoration: none;
-            background: #4d55cc;
-            padding: 10px 18px;
-            border-radius: 8px;
-            transition: 0.3s;
+            font-size: 14px;
+            font-weight: bold;
+            transition: .3s;
         }
 
-        header a:hover {
-            background: #6973ed;
+        nav a:hover {
+            color: #9298ff;
         }
 
+        /* ENCABEZADO DE CARTELERA */
         .encabezado {
-            padding: 40px 8% 20px;
+            padding: 45px 7% 20px;
         }
 
-        .encabezado h2 {
+        .encabezado h1 {
+            color: #07111f;
             font-size: 32px;
             margin-bottom: 10px;
         }
 
         .encabezado p {
-            color: #666;
+            color: #687386;
+            font-size: 15px;
+            line-height: 1.6;
         }
 
+        /* CONTENEDOR DE PELÍCULAS */
         .contenedor {
-            padding: 25px 8% 50px;
+            padding: 25px 7% 55px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 28px;
         }
 
+        /* TARJETAS */
         .pelicula {
             background: white;
-            border-radius: 15px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 5px 20px #00000012;
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 18px rgba(0,0,0,.07);
+            transition: transform .3s, box-shadow .3s;
         }
 
         .pelicula:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px #211c8425;
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(77,85,204,.16);
         }
 
         .poster {
             width: 100%;
             height: 320px;
-            background: #e5e5f5;
+            background: #e9eaf5;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -113,79 +132,129 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .pelicula:hover .poster img {
+            transform: scale(1.04);
         }
 
         .sin-poster {
-            color: #777;
-            font-size: 15px;
+            color: #778196;
+            font-size: 14px;
         }
 
+        /* INFORMACIÓN */
         .informacion {
             padding: 20px;
         }
 
-        .informacion h3 {
+        .informacion h2 {
             font-size: 19px;
-            margin-bottom: 12px;
-            color: #211c84;
+            margin-bottom: 14px;
+            color: #07111f;
         }
 
         .datos {
             font-size: 13px;
-            color: #666;
-            margin-bottom: 12px;
-            line-height: 1.8;
+            color: #687386;
+            margin-bottom: 15px;
+            line-height: 1.9;
+        }
+
+        .datos strong {
+            color: #333d50;
         }
 
         .sinopsis {
             font-size: 14px;
-            color: #555;
-            line-height: 1.5;
-            min-height: 45px;
+            color: #687386;
+            line-height: 1.6;
+            min-height: 65px;
         }
 
+        /* BOTÓN */
         .btn-horarios {
             display: block;
             width: 100%;
             margin-top: 20px;
-            padding: 12px 15px;
-            background: #211c84;
+            padding: 13px 15px;
+            background: #4d55cc;
             color: white;
             text-align: center;
             text-decoration: none;
             font-size: 14px;
             font-weight: bold;
             border-radius: 8px;
-            transition: 0.3s;
+            transition: .3s;
         }
 
         .btn-horarios:hover {
-            background: #4d55cc;
+            background: #383fa8;
             transform: translateY(-2px);
         }
 
+        /* SIN PELÍCULAS */
         .vacio {
             grid-column: 1 / -1;
-            text-align: center;
             background: white;
-            padding: 40px;
-            border-radius: 12px;
-            color: #666;
-        }
-
-        footer {
+            padding: 45px 25px;
             text-align: center;
-            padding: 25px;
-            color: #777;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,.07);
         }
 
-        @media (max-width: 600px) {
-            .encabezado h2 {
-                font-size: 25px;
-            }
+        .vacio h2 {
+            color: #07111f;
+            margin-bottom: 12px;
+        }
 
+        .vacio p {
+            color: #687386;
+            margin-bottom: 20px;
+        }
+
+        .btn-regresar {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #4d55cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn-regresar:hover {
+            background: #383fa8;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background: #07111f;
+            color: #aab2c2;
+            text-align: center;
+            padding: 22px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
             header {
                 padding: 20px 5%;
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .encabezado {
+                padding: 35px 5% 15px;
+            }
+
+            .encabezado h1 {
+                font-size: 26px;
             }
 
             .contenedor {
@@ -198,16 +267,31 @@
 <body>
 
 <header>
-    <h1>DY Movie Planet</h1>
 
-    <a href="<%= contextPath %>/inicio.jsp">
-        Regresar al inicio
-    </a>
+    <div class="logo">
+        DY <span>Movie Planet</span>
+    </div>
+
+    <nav>
+        <a href="<%= contextPath %>/inicio.jsp">Inicio</a>
+        <a href="<%= contextPath %>/peliculas">Películas</a>
+        <a href="<%= contextPath %>/carrito">Carrito</a>
+        <a href="<%= contextPath %>/misBoletos">Mis boletos</a>
+        <a href="<%= contextPath %>/historialCompras">Historial</a>
+        <a href="<%= contextPath %>/cerrarSesion">Cerrar sesión</a>
+    </nav>
+
 </header>
 
 <section class="encabezado">
-    <h2>Cartelera de películas</h2>
-    <p>Selecciona una película para consultar sus horarios y comprar tus boletos.</p>
+
+    <h1>Cartelera de películas</h1>
+
+    <p>
+        Descubre nuestras películas disponibles y selecciona la que
+        deseas disfrutar. Consulta sus horarios y compra tus boletos.
+    </p>
+
 </section>
 
 <section class="contenedor">
@@ -239,21 +323,21 @@
 
                 <div class="informacion">
 
-                    <h3><%= pelicula.getTitulo() %></h3>
+                    <h2><%= pelicula.getTitulo() %></h2>
 
                     <div class="datos">
 
-                        Duración:
+                        <strong>Duración:</strong>
                         <%= pelicula.getDuracionMin() %> min
                         <br>
 
-                        Clasificación:
+                        <strong>Clasificación:</strong>
                         <%= pelicula.getClasificacion() != null
                                 ? pelicula.getClasificacion()
                                 : "No especificada" %>
                         <br>
 
-                        Idioma:
+                        <strong>Idioma:</strong>
                         <%= pelicula.getIdiomaOriginal() != null
                                 ? pelicula.getIdiomaOriginal()
                                 : "No especificado" %>
@@ -282,8 +366,18 @@
     <% } else { %>
 
         <div class="vacio">
-            <h3>No hay películas disponibles</h3>
-            <p>Por el momento no encontramos películas en cartelera.</p>
+
+            <h2>No hay películas disponibles</h2>
+
+            <p>
+                Por el momento no encontramos películas en cartelera.
+                Vuelve a consultar próximamente.
+            </p>
+
+            <a href="<%= contextPath %>/inicio.jsp" class="btn-regresar">
+                Regresar al inicio
+            </a>
+
         </div>
 
     <% } %>
@@ -291,7 +385,7 @@
 </section>
 
 <footer>
-    DY Movie Planet © 2026
+    © 2026 DY Movie Planet | Todos los derechos reservados.
 </footer>
 
 </body>
