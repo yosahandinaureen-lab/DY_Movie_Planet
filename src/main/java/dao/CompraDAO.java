@@ -12,6 +12,8 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class CompraDAO {
 
@@ -663,5 +665,210 @@ public class CompraDAO {
         }
     }
 }
+    
+        // ==========================================
+    // LISTAR TODAS LAS COMPRAS PARA ADMINISTRADOR
+    // ==========================================
+    public List<Map<String, Object>> listarCompras()
+            throws SQLException {
+
+        List<Map<String, Object>> compras = new ArrayList<>();
+
+        String sql =
+                "select c.id_compra, "
+                + "c.id_usuario, "
+                + "u.nombre as cliente, "
+                + "u.correo, "
+                + "c.subtotal, "
+                + "c.descuento, "
+                + "c.total, "
+                + "c.metodo_pago, "
+                + "c.estado as estado_compra, "
+                + "c.fecha_compra, "
+                + "p.estado as estado_pago, "
+                + "p.referencia, "
+                + "p.fecha_pago "
+                + "from compra c "
+                + "inner join usuario u "
+                + "on u.id_usuario = c.id_usuario "
+                + "left join pago p "
+                + "on p.id_pago = ( "
+                + "select max(p2.id_pago) "
+                + "from pago p2 "
+                + "where p2.id_compra = c.id_compra "
+                + ") "
+                + "order by c.fecha_compra desc";
+
+        try (Connection conexion = Conexion.getConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+
+                Map<String, Object> compra = new HashMap<>();
+
+                compra.put("idCompra",
+                        rs.getLong("id_compra"));
+
+                compra.put("idUsuario",
+                        rs.getLong("id_usuario"));
+
+                compra.put("cliente",
+                        rs.getString("cliente"));
+
+                compra.put("correo",
+                        rs.getString("correo"));
+
+                compra.put("subtotal",
+                        rs.getBigDecimal("subtotal"));
+
+                compra.put("descuento",
+                        rs.getBigDecimal("descuento"));
+
+                compra.put("total",
+                        rs.getBigDecimal("total"));
+
+                compra.put("metodoPago",
+                        rs.getString("metodo_pago"));
+
+                compra.put("estadoCompra",
+                        rs.getString("estado_compra"));
+
+                compra.put("fechaCompra",
+                        rs.getTimestamp("fecha_compra"));
+
+                compra.put("estadoPago",
+                        rs.getString("estado_pago"));
+
+                compra.put("referencia",
+                        rs.getString("referencia"));
+
+                compra.put("fechaPago",
+                        rs.getTimestamp("fecha_pago"));
+
+                compras.add(compra);
+            }
+        }
+
+        return compras;
+    }
+
+    // ==========================================
+    // CONSULTAR BOLETOS DE UNA COMPRA
+    // ==========================================
+    public List<Map<String, Object>> listarBoletosPorCompra(
+            long idCompra) throws SQLException {
+
+        if (idCompra <= 0) {
+            throw new SQLException("El número de compra no es válido.");
+        }
+
+        List<Map<String, Object>> boletos = new ArrayList<>();
+
+        String sql =
+                "select id_boleto, "
+                + "id_funcion, "
+                + "id_asiento, "
+                + "precio, "
+                + "descuento, "
+                + "precio_final, "
+                + "estado, "
+                + "fecha_registro "
+                + "from boleto "
+                + "where id_compra = ? "
+                + "order by id_boleto";
+
+        try (Connection conexion = Conexion.getConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setLong(1, idCompra);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    Map<String, Object> boleto = new HashMap<>();
+
+                    boleto.put("idBoleto",
+                            rs.getLong("id_boleto"));
+
+                    boleto.put("idFuncion",
+                            rs.getLong("id_funcion"));
+
+                    boleto.put("idAsiento",
+                            rs.getLong("id_asiento"));
+
+                    boleto.put("precio",
+                            rs.getBigDecimal("precio"));
+
+                    boleto.put("descuento",
+                            rs.getBigDecimal("descuento"));
+
+                    boleto.put("precioFinal",
+                            rs.getBigDecimal("precio_final"));
+
+                    boleto.put("estado",
+                            rs.getString("estado"));
+
+                    boleto.put("fechaRegistro",
+                            rs.getTimestamp("fecha_registro"));
+
+                    boletos.add(boleto);
+                }
+            }
+        }
+
+        return boletos;
+    }
+    
+    
+    
+    
+    // ==========================================
+    // CONSULTAR PAGOS DE UNA COMPRA
+    // ==========================================
+    public List<Map<String, Object>> listarPagosPorCompra(
+            long idCompra) throws SQLException {
+
+        if (idCompra <= 0) {
+            throw new SQLException("El número de compra no es válido.");
+        }
+
+        List<Map<String, Object>> pagos = new ArrayList<>();
+
+        String sql =
+                "select id_pago, monto, metodo_pago, estado, "
+                + "referencia, fecha_pago "
+                + "from pago "
+                + "where id_compra = ? "
+                + "order by id_pago desc";
+
+        try (Connection conexion = Conexion.getConexion();
+             PreparedStatement ps = conexion.prepareStatement(sql)) {
+
+            ps.setLong(1, idCompra);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                while (rs.next()) {
+
+                    Map<String, Object> pago = new HashMap<>();
+
+                    pago.put("idPago", rs.getLong("id_pago"));
+                    pago.put("monto", rs.getBigDecimal("monto"));
+                    pago.put("metodoPago", rs.getString("metodo_pago"));
+                    pago.put("estado", rs.getString("estado"));
+                    pago.put("referencia", rs.getString("referencia"));
+                    pago.put("fechaPago", rs.getTimestamp("fecha_pago"));
+
+                    pagos.add(pago);
+                }
+            }
+        }
+
+        return pagos;
+    }
+
+    
 }
 

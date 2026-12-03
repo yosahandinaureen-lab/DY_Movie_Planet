@@ -403,9 +403,6 @@
                 🎟 Compras y boletos
             </a>
 
-            <a href="<%= contexto %>/admin/reportes">
-                📊 Reportes
-            </a>
 
         </nav>
 
@@ -530,19 +527,14 @@
                     <p>Consultar las compras y los boletos emitidos.</p>
                 </a>
 
-                <a href="<%= contexto %>/admin/reportes"
-                   class="modulo">
-                    <div class="icono">📊</div>
-                    <h3>Reportes</h3>
-                    <p>Consultar ingresos y estadísticas del cine.</p>
-                </a>
+                
 
             </section>
 
         </main>
 
         <footer>
-            © 2026 DY Movie Planet | Panel de administración
+            © 2026 DY Movie Planet | Administración del cine
         </footer>
 
     </div>

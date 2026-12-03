@@ -15,13 +15,17 @@ public class Funcion {
     private BigDecimal precio;
     private String estado;
 
+    // Nuevos atributos para mostrar nombres en administración
+    private String tituloPelicula;
+    private String nombreSala;
+
     public Funcion() {
     }
 
     public Funcion(long idFuncion, long idPelicula,
-                  long idSala, LocalDate fechaFuncion,
-                  LocalTime horaFuncion, BigDecimal precio,
-                  String estado) {
+                   long idSala, LocalDate fechaFuncion,
+                   LocalTime horaFuncion, BigDecimal precio,
+                   String estado) {
 
         this.idFuncion = idFuncion;
         this.idPelicula = idPelicula;
@@ -86,5 +90,23 @@ public class Funcion {
 
     public void setEstado(String estado) {
         this.estado = estado;
+    }
+
+    // Getters y setters de los nuevos atributos
+
+    public String getTituloPelicula() {
+        return tituloPelicula;
+    }
+
+    public void setTituloPelicula(String tituloPelicula) {
+        this.tituloPelicula = tituloPelicula;
+    }
+
+    public String getNombreSala() {
+        return nombreSala;
+    }
+
+    public void setNombreSala(String nombreSala) {
+        this.nombreSala = nombreSala;
     }
 }

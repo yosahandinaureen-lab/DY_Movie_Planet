@@ -1,4 +1,5 @@
 
+
 package dao;
 
 import conexion.Conexion;
@@ -39,7 +40,6 @@ public class FuncionDAO {
             ps.setLong(1, idPelicula);
 
             try (ResultSet rs = ps.executeQuery()) {
-
                 while (rs.next()) {
                     funciones.add(mapearFuncion(rs));
                 }
@@ -50,22 +50,40 @@ public class FuncionDAO {
     }
 
     // LISTAR TODAS LAS FUNCIONES PARA EL ADMINISTRADOR
+    // AHORA INCLUYE EL NOMBRE DE LA PELICULA Y DE LA SALA
     public List<Funcion> listarTodas() throws SQLException {
 
         List<Funcion> funciones = new ArrayList<>();
 
         String sql =
                 "select f.id_funcion, f.id_pelicula, f.id_sala, "
-                + "f.fecha_funcion, f.hora_funcion, f.precio, f.estado "
+                + "f.fecha_funcion, f.hora_funcion, "
+                + "f.precio, f.estado, "
+                + "p.titulo as titulo_pelicula, "
+                + "s.nombre as nombre_sala "
                 + "from funcion f "
-                + "order by f.fecha_funcion desc, f.hora_funcion desc";
+                + "inner join pelicula p "
+                + "on f.id_pelicula = p.id_pelicula "
+                + "inner join sala s "
+                + "on f.id_sala = s.id_sala "
+                + "order by f.fecha_funcion desc, "
+                + "f.hora_funcion desc";
 
         try (Connection conexion = Conexion.getConexion();
              PreparedStatement ps = conexion.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                funciones.add(mapearFuncion(rs));
+
+                Funcion funcion = mapearFuncion(rs);
+
+                funcion.setTituloPelicula(
+                        rs.getString("titulo_pelicula"));
+
+                funcion.setNombreSala(
+                        rs.getString("nombre_sala"));
+
+                funciones.add(funcion);
             }
         }
 
@@ -194,9 +212,7 @@ public class FuncionDAO {
 
         return funcion;
     }
-    
-    
-    
+
     // VERIFICAR SI EXISTE CONFLICTO DE HORARIO EN UNA SALA
     public boolean existeConflictoHorario(
             long idSala,
@@ -224,13 +240,13 @@ public class FuncionDAO {
              PreparedStatement ps = conexion.prepareStatement(sql)) {
 
             ps.setLong(1, idSala);
-            ps.setDate(2, java.sql.Date.valueOf(fecha));
+            ps.setDate(2, Date.valueOf(fecha));
             ps.setLong(3, idFuncionExcluir);
             ps.setInt(4, duracionMin);
-            ps.setDate(5, java.sql.Date.valueOf(fecha));
-            ps.setTime(6, java.sql.Time.valueOf(hora));
-            ps.setDate(7, java.sql.Date.valueOf(fecha));
-            ps.setTime(8, java.sql.Time.valueOf(hora));
+            ps.setDate(5, Date.valueOf(fecha));
+            ps.setTime(6, Time.valueOf(hora));
+            ps.setDate(7, Date.valueOf(fecha));
+            ps.setTime(8, Time.valueOf(hora));
 
             try (ResultSet rs = ps.executeQuery()) {
 
@@ -242,6 +258,4 @@ public class FuncionDAO {
 
         return false;
     }
-
-    
 }
