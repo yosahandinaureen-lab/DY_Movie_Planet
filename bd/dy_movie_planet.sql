@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 28-11-2026 a las 20:30:50
+-- Tiempo de generación: 03-12-2026 a las 05:38:15
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -55,7 +55,72 @@ INSERT INTO `asiento` (`id_asiento`, `id_sala`, `fila`, `numero`, `tipo`, `estad
 (37, 1, 'C', 2, 'NORMAL', 'DISPONIBLE'),
 (38, 1, 'C', 3, 'NORMAL', 'DISPONIBLE'),
 (39, 1, 'C', 4, 'NORMAL', 'DISPONIBLE'),
-(40, 1, 'C', 5, 'NORMAL', 'DISPONIBLE');
+(40, 1, 'C', 5, 'NORMAL', 'DISPONIBLE'),
+(41, 3, 'A', 1, 'NORMAL', 'DISPONIBLE'),
+(42, 3, 'A', 2, 'NORMAL', 'DISPONIBLE'),
+(43, 3, 'A', 3, 'NORMAL', 'DISPONIBLE'),
+(44, 3, 'A', 4, 'NORMAL', 'DISPONIBLE'),
+(45, 3, 'B', 1, 'NORMAL', 'DISPONIBLE'),
+(46, 3, 'B', 2, 'NORMAL', 'DISPONIBLE'),
+(47, 3, 'B', 3, 'NORMAL', 'DISPONIBLE'),
+(48, 3, 'B', 4, 'NORMAL', 'DISPONIBLE'),
+(49, 3, 'C', 1, 'NORMAL', 'DISPONIBLE'),
+(50, 3, 'C', 2, 'NORMAL', 'DISPONIBLE'),
+(51, 3, 'C', 3, 'NORMAL', 'DISPONIBLE'),
+(52, 3, 'C', 4, 'NORMAL', 'DISPONIBLE'),
+(53, 3, 'D', 1, 'NORMAL', 'DISPONIBLE'),
+(54, 3, 'D', 2, 'NORMAL', 'DISPONIBLE'),
+(55, 3, 'D', 3, 'NORMAL', 'DISPONIBLE'),
+(56, 3, 'D', 4, 'NORMAL', 'DISPONIBLE'),
+(57, 3, 'E', 1, 'NORMAL', 'DISPONIBLE'),
+(58, 3, 'E', 2, 'NORMAL', 'DISPONIBLE'),
+(59, 3, 'E', 3, 'NORMAL', 'DISPONIBLE'),
+(60, 3, 'E', 4, 'NORMAL', 'DISPONIBLE'),
+(72, 5, 'A', 1, 'NORMAL', 'DISPONIBLE'),
+(73, 5, 'A', 2, 'NORMAL', 'DISPONIBLE'),
+(74, 5, 'A', 3, 'NORMAL', 'DISPONIBLE'),
+(75, 5, 'A', 4, 'NORMAL', 'DISPONIBLE'),
+(76, 5, 'A', 5, 'NORMAL', 'DISPONIBLE'),
+(77, 5, 'B', 1, 'NORMAL', 'DISPONIBLE'),
+(78, 5, 'B', 2, 'NORMAL', 'DISPONIBLE'),
+(79, 5, 'B', 3, 'NORMAL', 'DISPONIBLE'),
+(80, 5, 'B', 4, 'NORMAL', 'DISPONIBLE'),
+(81, 5, 'B', 5, 'NORMAL', 'DISPONIBLE'),
+(82, 5, 'C', 1, 'NORMAL', 'DISPONIBLE'),
+(83, 5, 'C', 2, 'NORMAL', 'DISPONIBLE'),
+(84, 5, 'C', 3, 'NORMAL', 'DISPONIBLE'),
+(85, 5, 'C', 4, 'NORMAL', 'DISPONIBLE'),
+(86, 5, 'C', 5, 'NORMAL', 'DISPONIBLE'),
+(87, 5, 'D', 1, 'NORMAL', 'DISPONIBLE'),
+(88, 5, 'D', 2, 'NORMAL', 'DISPONIBLE'),
+(89, 5, 'D', 3, 'NORMAL', 'DISPONIBLE'),
+(90, 5, 'D', 4, 'NORMAL', 'DISPONIBLE'),
+(91, 5, 'D', 5, 'NORMAL', 'DISPONIBLE'),
+(92, 5, 'E', 1, 'NORMAL', 'DISPONIBLE'),
+(93, 5, 'E', 2, 'NORMAL', 'DISPONIBLE'),
+(94, 5, 'E', 3, 'NORMAL', 'DISPONIBLE'),
+(95, 5, 'E', 4, 'NORMAL', 'DISPONIBLE'),
+(96, 5, 'E', 5, 'NORMAL', 'DISPONIBLE'),
+(103, 4, 'A', 1, 'NORMAL', 'DISPONIBLE'),
+(104, 4, 'A', 2, 'NORMAL', 'DISPONIBLE'),
+(105, 4, 'A', 3, 'NORMAL', 'DISPONIBLE'),
+(106, 4, 'A', 4, 'NORMAL', 'DISPONIBLE'),
+(107, 4, 'B', 1, 'NORMAL', 'DISPONIBLE'),
+(108, 4, 'B', 2, 'NORMAL', 'DISPONIBLE'),
+(109, 4, 'B', 3, 'NORMAL', 'DISPONIBLE'),
+(110, 4, 'B', 4, 'NORMAL', 'DISPONIBLE'),
+(111, 4, 'C', 1, 'NORMAL', 'DISPONIBLE'),
+(112, 4, 'C', 2, 'NORMAL', 'DISPONIBLE'),
+(113, 4, 'C', 3, 'NORMAL', 'DISPONIBLE'),
+(114, 4, 'C', 4, 'NORMAL', 'DISPONIBLE'),
+(115, 4, 'D', 1, 'NORMAL', 'DISPONIBLE'),
+(116, 4, 'D', 2, 'NORMAL', 'DISPONIBLE'),
+(117, 4, 'D', 3, 'NORMAL', 'DISPONIBLE'),
+(118, 4, 'D', 4, 'NORMAL', 'DISPONIBLE'),
+(119, 4, 'E', 1, 'NORMAL', 'DISPONIBLE'),
+(120, 4, 'E', 2, 'NORMAL', 'DISPONIBLE'),
+(121, 4, 'E', 3, 'NORMAL', 'DISPONIBLE'),
+(122, 4, 'E', 4, 'NORMAL', 'DISPONIBLE');
 
 -- --------------------------------------------------------
 
@@ -75,6 +140,16 @@ CREATE TABLE `boleto` (
   `fecha_registro` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Volcado de datos para la tabla `boleto`
+--
+
+INSERT INTO `boleto` (`id_boleto`, `id_compra`, `id_funcion`, `id_asiento`, `precio`, `descuento`, `precio_final`, `estado`, `fecha_registro`) VALUES
+(1, 1, 1, 17, 85.00, 17.00, 68.00, 'PAGADO', '2026-12-02 22:36:52'),
+(2, 1, 1, 18, 85.00, 17.00, 68.00, 'PAGADO', '2026-12-02 22:36:52'),
+(3, 1, 1, 19, 85.00, 17.00, 68.00, 'PAGADO', '2026-12-02 22:36:52'),
+(4, 1, 1, 20, 85.00, 17.00, 68.00, 'PAGADO', '2026-12-02 22:36:52');
+
 -- --------------------------------------------------------
 
 --
@@ -88,6 +163,13 @@ CREATE TABLE `carrito` (
   `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp(),
   `fecha_actualizacion` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `carrito`
+--
+
+INSERT INTO `carrito` (`id_carrito`, `id_usuario`, `estado`, `fecha_creacion`, `fecha_actualizacion`) VALUES
+(1, 6, 'COMPRADO', '2026-12-02 22:36:33', '2026-12-02 22:36:52');
 
 -- --------------------------------------------------------
 
@@ -132,6 +214,13 @@ CREATE TABLE `compra` (
   `fecha_compra` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Volcado de datos para la tabla `compra`
+--
+
+INSERT INTO `compra` (`id_compra`, `id_usuario`, `id_promocion`, `subtotal`, `descuento`, `total`, `metodo_pago`, `estado`, `fecha_compra`) VALUES
+(1, 6, 1, 340.00, 68.00, 272.00, 'EFECTIVO', 'PAGADA', '2026-12-02 22:36:46');
+
 -- --------------------------------------------------------
 
 --
@@ -147,6 +236,16 @@ CREATE TABLE `detalle_carrito` (
   `precio_unitario` decimal(8,2) NOT NULL,
   `fecha_agregado` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `detalle_carrito`
+--
+
+INSERT INTO `detalle_carrito` (`id_detalle_carrito`, `id_carrito`, `id_funcion`, `id_asiento`, `cantidad`, `precio_unitario`, `fecha_agregado`) VALUES
+(1, 1, 1, 17, 1, 85.00, '2026-12-02 22:36:33'),
+(2, 1, 1, 18, 1, 85.00, '2026-12-02 22:36:33'),
+(3, 1, 1, 19, 1, 85.00, '2026-12-02 22:36:33'),
+(4, 1, 1, 20, 1, 85.00, '2026-12-02 22:36:33');
 
 -- --------------------------------------------------------
 
@@ -170,9 +269,10 @@ CREATE TABLE `funcion` (
 --
 
 INSERT INTO `funcion` (`id_funcion`, `id_pelicula`, `id_sala`, `fecha_funcion`, `hora_funcion`, `precio`, `estado`, `fecha_registro`) VALUES
-(1, 1, 1, '2026-11-26', '14:00:00', 65.00, 'PROGRAMADA', '2026-11-25 22:56:51'),
-(2, 2, 1, '2026-11-26', '17:00:00', 85.00, 'PROGRAMADA', '2026-11-25 22:56:51'),
-(3, 3, 1, '2026-11-26', '20:00:00', 65.00, 'PROGRAMADA', '2026-11-25 22:56:51');
+(1, 3, 1, '2026-12-19', '06:30:00', 85.00, 'PROGRAMADA', '2026-12-02 22:03:55'),
+(2, 1, 5, '2026-12-20', '05:20:00', 85.00, 'PROGRAMADA', '2026-12-02 22:04:35'),
+(3, 5, 5, '2026-12-03', '11:05:00', 85.00, 'PROGRAMADA', '2026-12-02 22:05:15'),
+(4, 2, 3, '2026-12-03', '18:25:00', 85.00, 'PROGRAMADA', '2026-12-02 22:05:42');
 
 -- --------------------------------------------------------
 
@@ -234,6 +334,13 @@ CREATE TABLE `pago` (
   `fecha_registro` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Volcado de datos para la tabla `pago`
+--
+
+INSERT INTO `pago` (`id_pago`, `id_compra`, `monto`, `metodo_pago`, `referencia`, `estado`, `fecha_pago`, `fecha_registro`) VALUES
+(1, 1, 272.00, 'EFECTIVO', NULL, 'APROBADO', '2026-12-02 22:36:52', '2026-12-02 22:36:47');
+
 -- --------------------------------------------------------
 
 --
@@ -259,11 +366,11 @@ CREATE TABLE `pelicula` (
 --
 
 INSERT INTO `pelicula` (`id_pelicula`, `titulo`, `sinopsis`, `duracion_min`, `clasificacion`, `idioma_original`, `poster_url`, `trailer_url`, `fecha_estreno`, `estado`, `fecha_registro`) VALUES
-(1, 'Intensamente 2', 'Riley enfrenta nuevas emociones mientras atraviesa una etapa importante de su adolescencia.', 96, 'A', 'Espa?ol', NULL, NULL, '2024-06-14', 'EN_CARTELERA', '2026-11-25 22:39:21'),
-(2, 'Deadpool y Wolverine', 'Deadpool se une a Wolverine en una aventura llena de acci?n para salvar su universo.', 127, 'B15', 'Espa?ol', NULL, NULL, '2024-07-25', 'EN_CARTELERA', '2026-11-25 22:39:21'),
-(3, 'Mi villano favorito 4', 'Gru y su familia enfrentan nuevos desaf?os con la llegada de un nuevo integrante.', 94, 'A', 'Espa?ol', NULL, NULL, '2024-07-04', 'EN_CARTELERA', '2026-11-25 22:39:21'),
-(4, 'Venom: El ?ltimo baile', 'Eddie Brock y Venom deben enfrentarse a una amenaza que pone en peligro su existencia.', 109, 'B', 'Espa?ol', NULL, NULL, '2024-10-24', 'EN_CARTELERA', '2026-11-25 22:39:21'),
-(5, 'Interestelar', 'Un grupo de exploradores viaja a trav?s de un agujero de gusano en busca de un nuevo hogar para la humanidad.', 169, 'B', 'Espa?ol', NULL, NULL, '2014-11-07', 'FINALIZADA', '2026-11-25 22:39:21');
+(1, 'Duna: Parte Tres', 'Duna: Parte Tres se desarrolla casi dos décadas después de que Paul Atreides tomara el control del Imperio. Ahora, convertido en un emperador despiadado, Paul deberá enfrentar las consecuencias de su reinado mientras viejos aliados regresan, surgen nuevas y aterradoras amenazas y la traición acecha en cada sombra. ', 170, 'B', 'Español', 'https://gameoverdrive.com.br/wp-content/uploads/2026/11/dune-part-three-official-poster_1783537689.webp', '', '2026-12-18', 'PROXIMAMENTE', '2026-12-02 21:52:43'),
+(2, 'Spider-Man: Un Nuevo (Nuevo) Día', 'Comienza un nuevo día para Peter Parker. Luchar contra el crimen a tiempo completo como Spider-Man en un mundo que no lo recuerda, sumado a la presión de ver a sus viejos amigos seguir adelante sin él, provoca un cambio en Peter que quizás no pueda controlar.', 152, 'B', 'Español', 'https://static0.srcdn.com/wordpress/wp-content/uploads/sharedimages/2026/04/spider-man-brand-new-day-poster.jpg?q=49&fit=contain&w=480&dpr=2', '', '2026-12-16', 'EN_CARTELERA', '2026-12-02 21:54:17'),
+(3, 'Avengers: Doomsday', 'En AVENGERS: DOOMSDAY, queridos héroes de tres universos distintos se verán arrastrados hacia una colisión mortal y enfrentarán una amenaza existencial como ninguna otra que hayan encontrado.', 135, 'B', 'Español', 'https://josegeek.com/wp-content/uploads/2026/11/Avengers-doomsday-669x992-1.webp', '', '2026-12-16', 'PROXIMAMENTE', '2026-12-02 21:55:49'),
+(4, 'El Gato con Sombrero', '¡Conoce a El Gato Con Sombrero como nunca antes lo habías visto! Fiel a la maravillosa y extravagante tradición de Dr. Seuss, El Gato Con Sombrero llega por primera vez a la pantalla grande en su debut cinematográfico animado, con una nueva y épica aventura cargada de irreverencia, donde reinan el caos, la magia y las travesuras.', 114, 'A', 'Español', 'https://tse2.mm.bing.net/th/id/OIF.kcNwuBTHRZyNFuE5ThG43Q?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', '', '2026-11-05', 'EN_CARTELERA', '2026-12-02 21:58:45'),
+(5, 'El Corazón De La Bestia', 'Tras un aterrador accidente aéreo, el oficial de las Fuerzas Especiales James Belmont (Brad Pitt) y su perro de combate, Odin, quedan varados en lo más profundo de la naturaleza salvaje de Alaska. Juntos, se ven obligados a librar una brutal lucha por sobrevivir. ', 161, 'B', 'Español', 'https://cuevana.org.es/wp-content/uploads/2026/11/cuevana-150-poster-bfab8b40ce-1-450x675.webp', '', '2026-09-25', 'EN_CARTELERA', '2026-12-02 22:01:45');
 
 -- --------------------------------------------------------
 
@@ -275,22 +382,6 @@ CREATE TABLE `pelicula_genero` (
   `id_pelicula` bigint(20) UNSIGNED NOT NULL,
   `id_genero` int(10) UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Volcado de datos para la tabla `pelicula_genero`
---
-
-INSERT INTO `pelicula_genero` (`id_pelicula`, `id_genero`) VALUES
-(1, 2),
-(1, 3),
-(2, 1),
-(2, 3),
-(3, 2),
-(3, 3),
-(4, 1),
-(4, 7),
-(5, 4),
-(5, 7);
 
 -- --------------------------------------------------------
 
@@ -316,8 +407,9 @@ CREATE TABLE `promocion` (
 
 INSERT INTO `promocion` (`id_promocion`, `nombre`, `descripcion`, `tipo_descuento`, `valor_descuento`, `fecha_inicio`, `fecha_fin`, `estado`, `fecha_registro`) VALUES
 (1, 'Estudiante', 'Descuento para clientes que acrediten ser estudiantes.', 'PORCENTAJE', 20.00, '2026-01-01', '2027-12-31', 'ACTIVA', '2026-11-25 23:03:20'),
-(2, 'Adulto Mayor', 'Descuento para clientes adultos mayores.', 'PORCENTAJE', 30.00, '2026-01-01', '2027-12-31', 'ACTIVA', '2026-11-25 23:03:20'),
-(3, 'General', 'Tarifa general sin descuento.', 'PORCENTAJE', 0.00, '2026-01-01', '2027-12-31', 'ACTIVA', '2026-11-25 23:03:20');
+(2, 'Adulto Mayor', 'Descuento para clientes adultos mayores.', 'PORCENTAJE', 30.00, '2026-01-01', '2027-12-01', 'ACTIVA', '2026-11-25 23:03:20'),
+(3, 'General', 'Tarifa general sin descuento.', 'PORCENTAJE', 0.00, '2026-01-01', '2027-12-31', 'ACTIVA', '2026-11-25 23:03:20'),
+(4, 'Niños', '', 'PORCENTAJE', 10.00, '2026-12-01', '2027-12-31', 'ACTIVA', '2026-12-02 20:53:50');
 
 -- --------------------------------------------------------
 
@@ -350,6 +442,16 @@ CREATE TABLE `reservacion` (
   `estado` enum('ACTIVA','CONFIRMADA','CANCELADA','VENCIDA') NOT NULL DEFAULT 'ACTIVA'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Volcado de datos para la tabla `reservacion`
+--
+
+INSERT INTO `reservacion` (`id_reservacion`, `id_usuario`, `id_funcion`, `id_asiento`, `fecha_reservacion`, `fecha_vencimiento`, `estado`) VALUES
+(1, 6, 1, 17, '2026-12-02 22:36:33', '2026-12-02 22:46:33', 'CONFIRMADA'),
+(2, 6, 1, 18, '2026-12-02 22:36:33', '2026-12-02 22:46:33', 'CONFIRMADA'),
+(3, 6, 1, 19, '2026-12-02 22:36:33', '2026-12-02 22:46:33', 'CONFIRMADA'),
+(4, 6, 1, 20, '2026-12-02 22:36:33', '2026-12-02 22:46:33', 'CONFIRMADA');
+
 -- --------------------------------------------------------
 
 --
@@ -367,7 +469,8 @@ CREATE TABLE `rol` (
 --
 
 INSERT INTO `rol` (`id_rol`, `nombre`, `descripcion`) VALUES
-(1, 'CLIENTE', 'Usuario cliente de DY Movie Planet');
+(1, 'CLIENTE', 'Usuario cliente de DY Movie Planet'),
+(2, 'ADMIN', 'Administrador del sistema DY Movie Planet');
 
 -- --------------------------------------------------------
 
@@ -389,7 +492,11 @@ CREATE TABLE `sala` (
 --
 
 INSERT INTO `sala` (`id_sala`, `id_cine`, `nombre`, `capacidad`, `tipo_sala`, `estado`) VALUES
-(1, 1, 'Sala 1', 15, 'TRADICIONAL', 'ACTIVA');
+(1, 1, 'Sala 1', 15, 'VIP', 'ACTIVA'),
+(2, 1, 'Sala 2', 15, 'VIP', 'ACTIVA'),
+(3, 1, 'Sala 3', 20, '3D', 'ACTIVA'),
+(4, 1, 'Sala 4', 20, '3D', 'ACTIVA'),
+(5, 1, 'Sala 5', 25, 'TRADICIONAL', 'ACTIVA');
 
 -- --------------------------------------------------------
 
@@ -415,8 +522,8 @@ CREATE TABLE `usuario` (
 --
 
 INSERT INTO `usuario` (`id_usuario`, `id_rol`, `nombre`, `correo`, `clave_hash`, `telefono`, `fecha_nacimiento`, `estado`, `fecha_registro`, `fecha_actualizacion`) VALUES
-(2, 1, 'Usuario de Prueba', 'prueba@dymovieplanet.com', '$2a$10$b.vtxcktI4zFui3IeAcm8OdP/UzneGmtkV.GEEjLJcTHIf2zPruC2', NULL, NULL, 'ACTIVO', '2026-11-26 00:37:56', '2026-11-26 00:37:56'),
-(3, 1, 'Yosahandi', 'yosahandinaureen@gmail.com', '$2a$10$Hb1wmL7h1h2iGunQkgtG6O/uaKdB/Fwgk82ZmpZW8rTQOBt84BHva', NULL, NULL, 'ACTIVO', '2026-11-26 00:46:26', '2026-11-26 00:46:26');
+(5, 2, 'Administrador', 'admin@dymovieplanet.com', '$2a$12$cYtLajVRx06xROlh/f1FnejKOw1PFvrePtlH6MxWShf0ZllPvh/6C', NULL, NULL, 'ACTIVO', '2026-11-29 13:49:59', '2026-11-29 13:49:59'),
+(6, 1, 'Yosahandi', 'yosahandinaureen@gmail.com', '$2a$10$HbYvQFuO86jMWl4WN.UwyuE6L80OKSPIW.b/z.Tbxu.Xfwwv49YTS', '777 118 2176', NULL, 'ACTIVO', '2026-12-02 22:11:22', '2026-12-02 22:11:22');
 
 --
 -- Índices para tablas volcadas
@@ -573,13 +680,13 @@ ALTER TABLE `asiento`
 -- AUTO_INCREMENT de la tabla `boleto`
 --
 ALTER TABLE `boleto`
-  MODIFY `id_boleto` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_boleto` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `carrito`
 --
 ALTER TABLE `carrito`
-  MODIFY `id_carrito` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_carrito` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `cine`
@@ -591,19 +698,19 @@ ALTER TABLE `cine`
 -- AUTO_INCREMENT de la tabla `compra`
 --
 ALTER TABLE `compra`
-  MODIFY `id_compra` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_compra` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_carrito`
 --
 ALTER TABLE `detalle_carrito`
-  MODIFY `id_detalle_carrito` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_detalle_carrito` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `funcion`
 --
 ALTER TABLE `funcion`
-  MODIFY `id_funcion` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_funcion` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `genero`
@@ -621,7 +728,7 @@ ALTER TABLE `notificacion`
 -- AUTO_INCREMENT de la tabla `pago`
 --
 ALTER TABLE `pago`
-  MODIFY `id_pago` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pago` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `pelicula`
@@ -633,7 +740,7 @@ ALTER TABLE `pelicula`
 -- AUTO_INCREMENT de la tabla `promocion`
 --
 ALTER TABLE `promocion`
-  MODIFY `id_promocion` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_promocion` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `resena`
@@ -645,13 +752,13 @@ ALTER TABLE `resena`
 -- AUTO_INCREMENT de la tabla `reservacion`
 --
 ALTER TABLE `reservacion`
-  MODIFY `id_reservacion` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_reservacion` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `rol`
 --
 ALTER TABLE `rol`
-  MODIFY `id_rol` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id_rol` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `sala`
@@ -663,7 +770,7 @@ ALTER TABLE `sala`
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id_usuario` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id_usuario` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Restricciones para tablas volcadas
