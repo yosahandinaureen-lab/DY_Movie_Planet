@@ -6,6 +6,7 @@
 
 
 
+
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
 <%@page import="modelo.Usuario"%>
@@ -134,6 +135,7 @@
             font-size: 13px;
             cursor: pointer;
             transition: .2s;
+            text-align: center;
         }
 
         .boton:hover {
@@ -147,6 +149,16 @@
 
         .boton-editar:hover {
             background: #d9dcff;
+        }
+
+        /* NUEVO BOTON DE ASIENTOS */
+        .boton-asientos {
+            background: #e8f2ff;
+            color: #2862a5;
+        }
+
+        .boton-asientos:hover {
+            background: #d5e7ff;
         }
 
         .boton-activar {
@@ -236,7 +248,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 850px;
+            min-width: 950px;
         }
 
         th {
@@ -492,9 +504,7 @@
 
                         <td>
                             <% if ("ACTIVA".equals(sala[4])) { %>
-                                <span class="estado activa">
-                                    ACTIVA
-                                </span>
+                                <span class="estado activa">ACTIVA</span>
                             <% } else if ("MANTENIMIENTO".equals(sala[4])) { %>
                                 <span class="estado mantenimiento-estado">
                                     MANTENIMIENTO
@@ -508,6 +518,11 @@
 
                         <td>
                             <div class="acciones">
+
+                                <a class="boton boton-asientos"
+                                   href="<%= contexto %>/admin/asientos?id=<%= sala[0] %>">
+                                    Asientos
+                                </a>
 
                                 <a class="boton boton-editar"
                                    href="<%= contexto %>/admin/salas?accion=editar&id=<%= sala[0] %>">
@@ -627,5 +642,6 @@
 
 </body>
 </html>
+
 
 
